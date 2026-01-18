@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notification: Va dormir</title>
+</head>
+<body>
+  <h1>Notifications toutes les minutes</h1>
+  <p>Autorise les notifications pour recevoir un rappel "Va dormir" toutes les minutes.</p>
+  <button id="enable">Activer les notifications</button>
+
+  <script>
+    const button = document.getElementById('enable');
+
+    button.addEventListener('click', async () => {
+      // Demande la permission pour les notifications
+      const permission = await Notification.requestPermission();
+      if (permission !== 'granted') {
+        alert("Vous devez autoriser les notifications pour que ça fonctionne.");
+        return;
+      }
+
+      alert("Notifications activées ! Vous recevrez 'Va dormir' toutes les minutes.");
+
+      // Fonction pour envoyer une notification
+      function sendNotification() {
+        new Notification('Va dormir', {
+          body: 'C\'est l\'heure de dormir ! 😴',
+          icon: 'https://cdn-icons-png.flaticon.com/512/616/616408.png' // petite icône sympa
+        });
+      }
+
+      // Envoi la première notification immédiatement
+      sendNotification();
+
+      // Envoi toutes les minutes (60000 ms)
+      setInterval(sendNotification, 60000);
+    });
+  </script>
+</body>
+</html>
